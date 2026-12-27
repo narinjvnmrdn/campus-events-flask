@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}شرکت‌کنندگان{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+{% for heading, rows in [('ثبت‌نام‌های قطعی', confirmed), ('فهرست انتظار (به ترتیب)', waitlist)] %}
+  <section class="card">
+    <h2>{{ heading }} ({{ rows|length }})</h2>
+    <ol>
+      {% for row in rows %}
+        <li>{{ row.student.full_name }} — <bdi>{{ row.student.email }}</bdi></li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}
+{% endblock %}

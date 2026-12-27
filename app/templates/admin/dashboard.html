@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}پنل مدیریت{% endblock %}
+{% block content %}
+<h1>پنل مدیریت</h1>
+<section class="card">
+  <h2>کاربران ({{ users|length }})</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>حساب</th></tr>
+    {% for user in users %}
+      <tr>
+        <td>{{ user.full_name }}</td>
+        <td><bdi>{{ user.email }}</bdi></td>
+        {% if user.id == current_user.id %}
+          <td>{{ role_labels[user.role] }}</td><td>فعال (شما)</td>
+        {% else %}
+          <td>
+            <form method="post" action="{{ url_for('admin.change_role', user_id=user.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <select name="role" aria-label="نقش">
+                {% for role in Role %}
+                  <option value="{{ role.value }}" {% if role == user.role %}selected{% endif %}>{{ role_labels[role] }}</option>
+                {% endfor %}
+              </select>
+              <button>ثبت</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('admin.set_active', user_id=user.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="active" value="{{ 0 if user.active else 1 }}">
+              <button {% if user.active %}class="danger"{% endif %}>{{ 'غیرفعال‌کردن' if user.active else 'فعال‌کردن' }}</button>
+            </form>
+          </td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+<section class="card">
+  <h2>رویدادها ({{ events|length }})</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>عنوان</th><th>برگزارکننده</th><th>شروع</th><th>قطعی / ظرفیت</th><th>انتظار</th><th>وضعیت</th></tr>
+    {% for event, confirmed, waitlisted in events %}
+      <tr>
+        <td><a href="{{ url_for('events.detail', event_id=event.id) }}">{{ event.title }}</a></td>
+        <td>{{ event.organizer.full_name }}</td>
+        <td><bdi>{{ event.start_time|datetime }}</bdi></td>
+        <td>{{ confirmed }} / {{ event.capacity }}</td>
+        <td>{{ waitlisted }}</td>
+        <td>{{ 'لغوشده' if event.is_cancelled else 'فعال' }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

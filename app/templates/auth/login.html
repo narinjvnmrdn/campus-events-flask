@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}ورود{% endblock %}
+{% block content %}
+<div class="auth card">
+<img src="{{ url_for('static', filename='img/hero.svg') }}" alt="">
+<div>
+<h1>ورود</h1>
+<p class="muted">خوش برگشتی! 👋</p>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>ایمیل <input type="email" name="email" dir="ltr" required value="{{ request.form.get('email', '') }}"></label>
+  <label>گذرواژه <input type="password" name="password" dir="ltr" required></label>
+  <button>ورود</button>
+</form>
+</div>
+</div>
+{% endblock %}

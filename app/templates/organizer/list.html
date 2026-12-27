@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}رویدادهای من{% endblock %}
+{% block content %}
+<h1>رویدادهای من</h1>
+<p><a class="button" href="{{ url_for('organizer.create') }}">➕ رویداد جدید</a></p>
+{% for event, confirmed, waitlisted in rows %}
+  <article class="card row">
+    <img class="thumb" src="{{ url_for('static', filename='img/' ~ event.category.value ~ '.svg') }}" alt="">
+    <div>
+    {% if event.is_cancelled %}<span class="badge danger">لغوشده</span>{% endif %}
+    <h2><a href="{{ url_for('events.detail', event_id=event.id) }}">{{ event.title }}</a></h2>
+    <p><bdi>{{ event.start_time|datetime }}</bdi></p>
+    <p>ثبت‌نام قطعی: {{ confirmed }} از {{ event.capacity }} — فهرست انتظار: {{ waitlisted }}</p>
+    <div class="actions">
+      <a href="{{ url_for('organizer.participants', event_id=event.id) }}">شرکت‌کنندگان</a>
+      {% if not event.is_cancelled %}
+        <a href="{{ url_for('organizer.edit', event_id=event.id) }}">ویرایش</a>
+        <form method="post" action="{{ url_for('organizer.cancel', event_id=event.id) }}"
+              onsubmit="return confirm('این رویداد لغو شود؟')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="danger">لغو رویداد</button>
+        </form>
+      {% endif %}
+    </div>
+    </div>
+  </article>
+{% else %}
+  <p>هنوز رویدادی نساخته‌اید.</p>
+{% endfor %}
+{% endblock %}

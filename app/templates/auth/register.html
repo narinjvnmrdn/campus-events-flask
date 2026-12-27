@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<div class="auth card">
+<img src="{{ url_for('static', filename='img/hero.svg') }}" alt="">
+<div>
+<h1>ساخت حساب دانشجویی</h1>
+<p class="muted">به جمع ما خوش آمدی 🎓</p>
+<form method="post" class="form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>نام و نام خانوادگی <input name="full_name" maxlength="100" required value="{{ request.form.get('full_name', '') }}"></label>
+  <label>ایمیل <input type="email" name="email" dir="ltr" required value="{{ request.form.get('email', '') }}"></label>
+  <label>گذرواژه (حداقل ۸ نویسه) <input type="password" name="password" dir="ltr" minlength="8" required></label>
+  <button>ثبت‌نام</button>
+</form>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{% if current_user.is_authenticated %}سلام {{ current_user.full_name }} 👋{% else %}سلام! 👋{% endif %}</h1>
+    <p>کارگاه، سمینار، مسابقه و بازدید علمی؛ رویداد بعدی‌ات را پیدا کن.</p>
+    {% if not current_user.is_authenticated %}<a class="button light" href="{{ url_for('auth.sign_up') }}">ساخت حساب رایگان</a>{% endif %}
+  </div>
+  <img src="{{ url_for('static', filename='img/hero.svg') }}" alt="">
+</section>
+<form method="get" class="filters card">
+  <input type="search" name="q" value="{{ query }}" placeholder="🔍 دنبال چه رویدادی هستی؟" aria-label="عنوان">
+  <select name="category" aria-label="دسته‌بندی">
+    <option value="">همه دسته‌ها</option>
+    {% for item in categories %}
+      <option value="{{ item.value }}" {% if item.value == selected %}selected{% endif %}>{{ category_labels[item] }}</option>
+    {% endfor %}
+  </select>
+  <button>جست‌وجو</button>
+</form>
+<h2 class="section-title">رویدادهای آینده</h2>
+<div class="grid">
+  {% for event, remaining in events %}
+    <article class="card event">
+      <img class="cover" src="{{ url_for('static', filename='img/' ~ event.category.value ~ '.svg') }}" alt="">
+      <div class="body">
+        <span class="badge">{{ category_labels[event.category] }}</span>
+        <h3><a href="{{ url_for('events.detail', event_id=event.id) }}">{{ event.title }}</a></h3>
+        <p>🗓️ <bdi>{{ event.start_time|datetime }}</bdi></p>
+        <p>📍 {{ event.location }}</p>
+        <meter min="0" max="{{ event.capacity }}" value="{{ event.capacity - remaining }}" aria-label="ظرفیت پرشده"></meter>
+        <p class="muted">
+          {% if remaining %}ظرفیت باقی‌مانده: {{ remaining }} از {{ event.capacity }}
+          {% else %}🔥 ظرفیت تکمیل (ثبت‌نام در فهرست انتظار){% endif %}
+        </p>
+      </div>
+    </article>
+  {% else %}
+    <p class="empty">🔭 رویدادی پیدا نشد. عبارت دیگری را امتحان کن.</p>
+  {% endfor %}
+</div>
+{% endblock %}

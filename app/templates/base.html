@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}رویدادها{% endblock %} | Campus Events</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('events.index') }}"><img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="34" height="34">Campus Events</a>
+  <nav>
+    <a href="{{ url_for('events.index') }}">رویدادها</a>
+    {% if current_user.is_authenticated %}
+      {% if current_user.role == Role.STUDENT %}
+        <a href="{{ url_for('events.my_events') }}">رویدادهای من</a>
+      {% elif current_user.role == Role.ORGANIZER %}
+        <a href="{{ url_for('organizer.my_events') }}">رویدادهای من</a>
+      {% else %}
+        <a href="{{ url_for('admin.dashboard') }}">پنل مدیریت</a>
+      {% endif %}
+      <span class="muted">{{ current_user.full_name }} ({{ role_labels[current_user.role] }})</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link">خروج</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">ورود</a>
+      <a href="{{ url_for('auth.sign_up') }}">ثبت‌نام</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ kind }}" role="status">{{ message }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Campus Events؛ رویدادهای دانشگاه، همه در یک جا ✨</footer>
+</body>
+</html>

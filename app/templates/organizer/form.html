@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ 'ویرایش رویداد' if event else 'رویداد جدید' }}{% endblock %}
+{% block content %}
+<h1>{{ 'ویرایش رویداد' if event else 'رویداد جدید' }}</h1>
+<form method="post" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>عنوان <input name="title" maxlength="150" required value="{{ values.get('title', '') }}"></label>
+  <label>توضیحات <textarea name="description" rows="4" maxlength="5000" required>{{ values.get('description', '') }}</textarea></label>
+  <label>دسته‌بندی
+    <select name="category" required>
+      {% for item in categories %}
+        <option value="{{ item.value }}" {% if item.value == values.get('category') %}selected{% endif %}>{{ category_labels[item] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>زمان شروع <input type="datetime-local" name="start_time" required value="{{ values.get('start_time', '') }}"></label>
+  <label>زمان پایان <input type="datetime-local" name="end_time" required value="{{ values.get('end_time', '') }}"></label>
+  <label>مکان <input name="location" maxlength="150" required value="{{ values.get('location', '') }}"></label>
+  <label>ظرفیت <input type="number" name="capacity" min="1" max="100000" required value="{{ values.get('capacity', '') }}"></label>
+  <button>ذخیره</button>
+</form>
+{% endblock %}

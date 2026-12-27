@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<article class="card detail">
+  <img class="banner" src="{{ url_for('static', filename='img/' ~ event.category.value ~ '.svg') }}" alt="">
+  <span class="badge">{{ category_labels[event.category] }}</span>
+  {% if event.is_cancelled %}<span class="badge danger">لغوشده</span>{% endif %}
+  <h1>{{ event.title }}</h1>
+  <p class="description">{{ event.description }}</p>
+  <dl>
+    <dt>🗓️ شروع</dt><dd><bdi>{{ event.start_time|datetime }}</bdi></dd>
+    <dt>🏁 پایان</dt><dd><bdi>{{ event.end_time|datetime }}</bdi></dd>
+    <dt>📍 مکان</dt><dd>{{ event.location }}</dd>
+    <dt>👤 برگزارکننده</dt><dd>{{ event.organizer.full_name }}</dd>
+    <dt>👥 ظرفیت</dt><dd>{{ event.capacity }}</dd>
+    <dt>🎟️ ظرفیت باقی‌مانده</dt><dd>{{ remaining }}</dd>
+  </dl>
+
+  {% if current_user.is_authenticated and current_user.role == Role.STUDENT %}
+    <p class="status">وضعیت شما:
+      {% if not registration %}ثبت‌نام نکرده‌اید
+      {% elif registration.status == Status.CONFIRMED %}ثبت‌نام قطعی
+      {% else %}فهرست انتظار، نفر {{ position }}{% endif %}
+    </p>
+    {% if not event.is_cancelled and not started %}
+      {% set action = 'events.cancel_registration' if registration else 'events.register' %}
+      <form method="post" action="{{ url_for(action, event_id=event.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button {% if registration %}class="danger"{% endif %}>
+          {% if registration %}لغو ثبت‌نام{% elif remaining %}ثبت‌نام{% else %}پیوستن به فهرست انتظار{% endif %}
+        </button>
+      </form>
+    {% elif started %}
+      <p class="muted">رویداد آغاز شده است.</p>
+    {% endif %}
+  {% elif not current_user.is_authenticated %}
+    <p><a href="{{ url_for('auth.login', next=request.path) }}">برای ثبت‌نام وارد شوید.</a></p>
+  {% endif %}
+</article>
+{% endblock %}

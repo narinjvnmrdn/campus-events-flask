@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}رویدادهای من{% endblock %}
+{% block content %}
+<h1>رویدادهای من</h1>
+{% for registration, position in rows %}
+  <article class="card row">
+    <img class="thumb" src="{{ url_for('static', filename='img/' ~ registration.event.category.value ~ '.svg') }}" alt="">
+    <div>
+    <h2><a href="{{ url_for('events.detail', event_id=registration.event.id) }}">{{ registration.event.title }}</a></h2>
+    <p><bdi>{{ registration.event.start_time|datetime }}</bdi> — {{ registration.event.location }}</p>
+    {% if registration.event.is_cancelled %}
+      <span class="badge danger">لغوشده</span>
+    {% else %}
+      <span class="badge">{{ status_labels[registration.status] }}{% if position %}، نفر {{ position }}{% endif %}</span>
+    {% endif %}
+    </div>
+  </article>
+{% else %}
+  <p class="empty">🎈 هنوز در رویدادی ثبت‌نام نکرده‌اید. <a href="{{ url_for('events.index') }}">رویدادها را ببینید</a></p>
+{% endfor %}
+{% endblock %}
