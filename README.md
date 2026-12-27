@@ -62,7 +62,15 @@ cp .env.example .env
 
 فایل `.env` در `.gitignore` است و نباید Commit شود.
 
-## استقرار (Render و Neon)
+## استقرار در لیارا
+
+1. در console.liara.ir یک برنامه Flask بسازید.
+2. در بخش دیسک‌ها، دیسکی با نام `database` بسازید (پایگاه داده SQLite روی آن می‌ماند).
+3. متغیرهای `APP_ENV=production` و `SECRET_KEY` (رشته تصادفی بلند) را تنظیم کنید.
+4. فایل zip محتوای پروژه (همراه `liara.json`) را در بخش استقرار بارگذاری کنید.
+5. در خط فرمان برنامه: `flask --app wsgi init-db && flask --app wsgi seed`
+
+## استقرار جایگزین (Render و Neon)
 
 1. در Neon یک پروژه بسازید و connection string را کپی کنید.
 2. مخزن را به GitHub بفرستید.

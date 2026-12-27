@@ -150,3 +150,12 @@ def test_csrf_protection_is_active(tmp_path):
     app = create_app({"SECRET_KEY": "x", "SQLALCHEMY_DATABASE_URI": f"sqlite:///{tmp_path}/c.db"})
     response = app.test_client().post("/login", data={"email": "a@b.co", "password": "x"})
     assert response.status_code == 400
+
+
+def test_search_engines_see_only_public_pages(client, organizer, make_event):
+    visible, cancelled = make_event(), make_event()
+    event_service.cancel(organizer, cancelled.id)
+    sitemap = client.get("/sitemap.xml").get_data(as_text=True)
+    assert f"/events/{visible.id}<" in sitemap
+    assert f"/events/{cancelled.id}<" not in sitemap
+    assert "Sitemap:" in client.get("/robots.txt").get_data(as_text=True)

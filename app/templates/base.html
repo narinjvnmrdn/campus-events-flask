@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}رویدادها{% endblock %} | Campus Events</title>
+  <title>{% block title %}سامانه ثبت‌نام رویدادهای دانشگاه{% endblock %} | Campus Events</title>
+  <meta name="description" content="{% block description %}Campus Events: سامانه ثبت‌نام کارگاه‌ها، سمینارها، مسابقات و بازدیدهای علمی دانشگاه{% endblock %}">
+  {% if config.GOOGLE_SITE_VERIFICATION %}<meta name="google-site-verification" content="{{ config.GOOGLE_SITE_VERIFICATION }}">{% endif %}
   <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>

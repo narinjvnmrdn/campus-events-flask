@@ -20,6 +20,7 @@ def load_config():
     return {
         "SECRET_KEY": secret or "dev-only-insecure-key",
         "SQLALCHEMY_DATABASE_URI": normalize_database_url(url),
+        "GOOGLE_SITE_VERIFICATION": os.environ.get("GOOGLE_SITE_VERIFICATION", ""),
         "APP_TIMEZONE": os.environ.get("APP_TIMEZONE", "Asia/Tehran"),
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",

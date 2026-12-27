@@ -1,0 +1,11 @@
+{
+  "platform": "flask",
+  "port": 80,
+  "flask": {
+    "appModule": "wsgi:app",
+    "pythonVersion": "3.12"
+  },
+  "disks": [
+    { "name": "database", "mountTo": "instance" }
+  ]
+}

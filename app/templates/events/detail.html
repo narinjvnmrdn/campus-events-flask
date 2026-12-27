@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ event.title }}{% endblock %}
+{% block description %}{{ event.description|truncate(150) }}{% endblock %}
 {% block content %}
 <article class="card detail">
   <img class="banner" src="{{ url_for('static', filename='img/' ~ event.category.value ~ '.svg') }}" alt="">
